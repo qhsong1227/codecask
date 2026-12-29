@@ -44,6 +44,8 @@ nsh package --target ios           # iOS（在 Mac 上）
 
 改动 `ext/vault-native/android/src` 下的 Java 后，用 `ANDROID_JAR=<android.jar 路径> ext/vault-native/android/build.sh` 重新生成 `authenticator.jar`，加 `test` 参数会同时测试二维码识别。
 
+要在自己的 iPhone 上安装，用你的 Apple 账号签名，并用 `--id` 传入自己的应用标识。免费账号构建的应用 7 天后失效，付费开发者账号最长可用一年。到期后用同一个账号和标识重新构建，直接覆盖安装；先删除应用会清除里面的账户。
+
 在桌面上运行只用于开发：那里没有手机的安全存储，设备密钥是一个普通文件。
 
 ## 发布

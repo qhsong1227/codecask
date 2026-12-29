@@ -34,7 +34,7 @@ const copy = {
     install: "Install",
     steps: [
       ["Android", [`Download the <a href="${site.apk}">APK</a>.`, "Open it, and allow your browser to install apps when Android asks.", "Set a password, then scan your first QR code."]],
-      ["iPhone", [`Get the <a href="${site.repo}">source code</a> on a Mac with Xcode.`, "Follow the README to build it with your own Apple account.", "With a free Apple account the app works for 7 days, then needs building again."]],
+      ["iPhone", [`Get the <a href="${site.repo}">source code</a> on a Mac with Xcode.`, "Follow the README to build it with your own Apple account.", "The app works for 7 days with a free Apple account, or up to a year with a paid developer account.", "After that, build it again with the same account and install it over the old one. Don't delete the app first, and your accounts stay."]],
     ],
     faqTitle: "Questions",
     faq: [
@@ -68,7 +68,7 @@ const copy = {
     install: "安装",
     steps: [
       ["安卓", [`下载 <a href="${site.apk}">APK 安装包</a>。`, "打开安装包，按系统提示允许浏览器安装应用。", "设置密码，然后扫描第一个二维码。"]],
-      ["iPhone", [`在装有 Xcode 的 Mac 上获取<a href="${site.repo}">源代码</a>。`, "按 README 的说明，用你自己的 Apple 账号构建。", "免费 Apple 账号构建的应用 7 天后失效，需要重新构建。"]],
+      ["iPhone", [`在装有 Xcode 的 Mac 上获取<a href="${site.repo}">源代码</a>。`, "按 README 的说明，用你自己的 Apple 账号构建。", "免费 Apple 账号构建的应用 7 天后失效，付费开发者账号最长可用一年。", "到期后用同一个账号重新构建，直接覆盖安装。不要先删除应用，账户会保留。"]],
     ],
     faqTitle: "常见问题",
     faq: [

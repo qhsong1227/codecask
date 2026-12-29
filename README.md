@@ -39,7 +39,7 @@ nsh package --target android          # Android package
 nsh package --target ios              # iOS, on a Mac
 ```
 
-To install your own iPhone build, sign it with your Apple account and pass your own identifier with `--id`. With a free account it runs for 7 days.
+To install your own iPhone build, sign it with your Apple account and pass your own identifier with `--id`. It runs for 7 days with a free account, or up to a year with a paid developer account. After that, build it again with the same account and identifier and install it over the old one; deleting the app first erases its accounts.
 
 After changing Java under `ext/vault-native/android/src`, run `ext/vault-native/android/build.sh` (needs `ANDROID_HOME`); `build.sh test` also checks QR reading. After changing dependencies, run `python3 scripts/licenses.py`.
 
