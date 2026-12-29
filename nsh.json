@@ -1,0 +1,49 @@
+{
+  "name": "Codecask",
+  "localizedNames": {
+    "zh-Hans": "码匣",
+    "zh-Hant": "碼匣"
+  },
+  "id": "io.github.qhsong1227.codecask",
+  "version": "1.0.0",
+  "build": 1,
+  "icon": {
+    "ios": "icon.svg",
+    "android": {
+      "foreground": "icon/android-foreground.png",
+      "background": "#0c6a5b"
+    }
+  },
+  "theme": "theme.json",
+  "capabilities": {
+    "application": true,
+    "clipboard": true,
+    "statusBar": true
+  },
+  "dependencies": {
+    "vault-native": {
+      "path": "ext/vault-native"
+    }
+  },
+  "android": {
+    "screenOrientation": "portrait"
+  },
+  "ios": {
+    "infoPlist": {
+      "ITSAppUsesNonExemptEncryption": false,
+      "UISupportedInterfaceOrientations": [
+        "UIInterfaceOrientationPortrait"
+      ]
+    },
+    "infoPlistStrings": {
+      "zh-Hans": {
+        "NSCameraUsageDescription": "用于扫描二维码添加账户，画面只在本机处理。",
+        "NSFaceIDUsageDescription": "用于解锁本机保存的账户。"
+      },
+      "zh-Hant": {
+        "NSCameraUsageDescription": "用於掃描 QR 碼新增帳戶，畫面只在本機處理。",
+        "NSFaceIDUsageDescription": "用於解鎖本機儲存的帳戶。"
+      }
+    }
+  }
+}

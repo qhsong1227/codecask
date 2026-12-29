@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "packages": [
+    {
+      "name": "vault-native",
+      "version": "0.1.0",
+      "path": "ext/vault-native",
+      "module": "vault-native"
+    }
+  ]
+}

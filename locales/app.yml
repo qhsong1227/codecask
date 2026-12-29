@@ -1,0 +1,676 @@
+_version: 2
+
+app.title:
+  en: "Codecask"
+  zh-Hans: "码匣"
+  zh-Hant: "碼匣"
+
+common.back:
+  en: "Back"
+  zh-Hans: "返回"
+  zh-Hant: "返回"
+
+common.cancel:
+  en: "Cancel"
+  zh-Hans: "取消"
+  zh-Hant: "取消"
+
+common.password:
+  en: "Password"
+  zh-Hans: "密码"
+  zh-Hant: "密碼"
+
+password.show:
+  en: "Show password"
+  zh-Hans: "显示密码"
+  zh-Hant: "顯示密碼"
+
+password.hide:
+  en: "Hide password"
+  zh-Hans: "隐藏密码"
+  zh-Hant: "隱藏密碼"
+
+password.rule:
+  en: "At least 10 characters, with upper- and lowercase letters, a number, and a special character"
+  zh-Hans: "至少 10 个字符，包含大小写字母、数字和特殊字符"
+  zh-Hant: "至少 10 個字元，包含大小寫字母、數字和特殊字元"
+
+common.enter_key:
+  en: "Enter key manually"
+  zh-Hans: "手动输入密钥"
+  zh-Hant: "手動輸入密鑰"
+
+common.erase_all:
+  en: "Erase all data"
+  zh-Hans: "清除全部数据"
+  zh-Hant: "清除全部資料"
+
+common.change_password:
+  en: "Change password"
+  zh-Hans: "修改密码"
+  zh-Hant: "修改密碼"
+
+common.passwords_differ:
+  en: "The passwords don't match."
+  zh-Hans: "两次输入的密码不一致。"
+  zh-Hant: "兩次輸入的密碼不一致。"
+
+common.service:
+  en: "Service name"
+  zh-Hans: "服务名称"
+  zh-Hant: "服務名稱"
+
+common.edit_account:
+  en: "Edit account"
+  zh-Hans: "编辑账户"
+  zh-Hant: "編輯帳戶"
+
+common.licenses:
+  en: "Open-source licenses"
+  zh-Hans: "开源许可"
+  zh-Hant: "開放原始碼授權"
+
+common.use_password:
+  en: "Use password"
+  zh-Hans: "使用密码"
+  zh-Hant: "使用密碼"
+
+common.account_added:
+  en: "Account added"
+  zh-Hans: "账户已添加"
+  zh-Hant: "帳戶已新增"
+
+countdown.label:
+  en: "Updates in %{seconds} s"
+  zh-Hans: "%{seconds} 秒后更新"
+  zh-Hant: "%{seconds} 秒後更新"
+
+time.seconds:
+  en: "%{n} s"
+  zh-Hans: "%{n} 秒"
+  zh-Hant: "%{n} 秒"
+
+time.minutes:
+  en: "%{n} min"
+  zh-Hans: "%{n} 分钟"
+  zh-Hant: "%{n} 分鐘"
+
+outcome.weak_password:
+  en: "The password needs at least 10 characters, with upper- and lowercase letters, a number, and a special character."
+  zh-Hans: "密码需要至少 10 个字符，包含大小写字母、数字和特殊字符。"
+  zh-Hant: "密碼需要至少 10 個字元，包含大小寫字母、數字和特殊字元。"
+
+outcome.key_lost:
+  en: "Fingerprint or face unlock no longer works on this phone. Unlock with your password, then turn it on again in Settings."
+  zh-Hans: "这台手机上的指纹或面容解锁已失效，请用密码解锁，再到设置中重新开启。"
+  zh-Hant: "這部手機上的指紋或臉部解鎖已失效，請用密碼解鎖，再到設定中重新開啟。"
+
+outcome.locked_out:
+  en: "Not recognized. Unlock with your password."
+  zh-Hans: "验证未通过，请用密码解锁。"
+  zh-Hant: "驗證未通過，請用密碼解鎖。"
+
+outcome.failed:
+  en: "Can't check your fingerprint or face right now. Unlock with your password."
+  zh-Hans: "暂时无法验证指纹或面容，请用密码解锁。"
+  zh-Hant: "暫時無法驗證指紋或臉部，請用密碼解鎖。"
+
+outcome.not_otp:
+  en: "This isn't an authenticator QR code. Scan the one on the site's two-factor authentication page."
+  zh-Hans: "这不是身份验证器的二维码。请扫描网站“设置双重验证”页面上的二维码。"
+  zh-Hant: "這不是身份驗證器的 QR 碼。請掃描網站「設定雙重驗證」頁面上的 QR 碼。"
+
+outcome.vendor_push:
+  en: "Only the provider's own app can use this QR code. On the web page, choose to use a different authenticator app, then scan the new code."
+  zh-Hans: "这个二维码只能用服务商自己的应用扫描。请在网页上选择“使用其他身份验证应用”，再扫描新的二维码。"
+  zh-Hant: "這個 QR 碼只能用服務供應商自己的應用程式掃描。請在網頁上選擇「使用其他身份驗證應用程式」，再掃描新的 QR 碼。"
+
+outcome.bulk_export:
+  en: "Export codes from other apps aren't supported. Get a new QR code from each site."
+  zh-Hans: "暂不支持其他应用的批量导出码。请在各网站上重新获取二维码。"
+  zh-Hant: "暫不支援其他應用程式的批次匯出碼。請在各網站上重新取得 QR 碼。"
+
+outcome.counter_based:
+  en: "This account uses counter-based codes (HOTP). Only time-based codes are supported."
+  zh-Hans: "这个账户使用按次数生成的验证码（HOTP），本应用只支持按时间生成的验证码。"
+  zh-Hant: "這個帳戶使用按次數產生的驗證碼（HOTP），本應用程式只支援按時間產生的驗證碼。"
+
+outcome.malformed:
+  en: "This QR code is incomplete. Get a new one from the site."
+  zh-Hans: "二维码内容不完整，请在网站上重新获取。"
+  zh-Hant: "QR 碼內容不完整，請在網站上重新取得。"
+
+outcome.bad_secret:
+  en: "A key has only the letters A–Z and the digits 2–7. Check it for typos."
+  zh-Hans: "密钥只包含字母 A–Z 和数字 2–7，请检查是否输错。"
+  zh-Hant: "密鑰只包含字母 A–Z 和數字 2–7，請檢查是否輸錯。"
+
+outcome.duplicate:
+  en: "This account has already been added."
+  zh-Hans: "这个账户已经添加过了。"
+  zh-Hant: "這個帳戶已經新增過了。"
+
+outcome.no_such_account:
+  en: "This account has been deleted."
+  zh-Hans: "这个账户已被删除。"
+  zh-Hant: "這個帳戶已被刪除。"
+
+outcome.locked:
+  en: "The app is locked. Unlock it again."
+  zh-Hans: "应用已锁定，请重新解锁。"
+  zh-Hant: "應用程式已鎖定，請重新解鎖。"
+
+outcome.device:
+  en: "This phone's secure storage can't open the data. If it came from another phone that didn't have “Move with system backup” on, erase it and add your accounts again."
+  zh-Hans: "手机的安全存储无法打开这份数据。如果数据来自另一台没有开启“随系统备份迁移”的手机，请清除后重新添加账户。"
+  zh-Hant: "手機的安全儲存無法開啟這份資料。如果資料來自另一部沒有開啟「隨系統備份移轉」的手機，請清除後重新新增帳戶。"
+
+outcome.damaged:
+  en: "The data on this phone is damaged."
+  zh-Hans: "本机保存的数据已损坏。"
+  zh-Hant: "本機儲存的資料已損壞。"
+
+outcome.disk:
+  en: "Couldn't save. Check the free space on your phone."
+  zh-Hans: "无法保存，请检查手机的剩余空间。"
+  zh-Hant: "無法儲存，請檢查手機的剩餘空間。"
+
+outcome.wait:
+  en: "Too many attempts. Try again in %{time}."
+  zh-Hans: "错误次数过多，请在 %{time}后再试。"
+  zh-Hant: "錯誤次數過多，請在 %{time}後再試。"
+
+outcome.wrong_wait:
+  en: "Wrong password. Try again in %{time}."
+  zh-Hans: "密码不正确，请在 %{time}后再试。"
+  zh-Hant: "密碼不正確，請在 %{time}後再試。"
+
+outcome.wrong_password:
+  en: "Wrong password."
+  zh-Hans: "密码不正确。"
+  zh-Hant: "密碼不正確。"
+
+outcome.unknown:
+  en: "That didn't work. Try again."
+  zh-Hans: "操作没有完成，请再试一次。"
+  zh-Hant: "操作沒有完成，請再試一次。"
+
+password.need_current:
+  en: "Enter your current password."
+  zh-Hans: "请输入当前密码。"
+  zh-Hant: "請輸入目前的密碼。"
+
+password.changed:
+  en: "Password changed"
+  zh-Hans: "密码已修改"
+  zh-Hant: "密碼已修改"
+
+password.current:
+  en: "Current password"
+  zh-Hans: "当前密码"
+  zh-Hant: "目前密碼"
+
+password.new:
+  en: "New password"
+  zh-Hans: "新密码"
+  zh-Hant: "新密碼"
+
+password.new_again:
+  en: "New password again"
+  zh-Hans: "再次输入新密码"
+  zh-Hant: "再次輸入新密碼"
+
+password.saving:
+  en: "Saving"
+  zh-Hans: "正在保存"
+  zh-Hant: "正在儲存"
+
+password.save:
+  en: "Save new password"
+  zh-Hans: "保存新密码"
+  zh-Hant: "儲存新密碼"
+
+erase.title:
+  en: "Erase all data?"
+  zh-Hans: "清除全部数据？"
+  zh-Hant: "清除全部資料？"
+
+erase.text:
+  en: "Every account on this phone will be deleted for good. First make sure you can sign in to those sites another way."
+  zh-Hans: "本机的所有账户会被删除，无法恢复。清除前请确认能用其他方式登录这些网站。"
+  zh-Hant: "本機的所有帳戶會被刪除，無法復原。清除前請確認能用其他方式登入這些網站。"
+
+erase.confirm:
+  en: "Erase"
+  zh-Hans: "清除"
+  zh-Hant: "清除"
+
+erase.done:
+  en: "Data erased"
+  zh-Hans: "已清除"
+  zh-Hant: "已清除"
+
+unlock.need_password:
+  en: "Enter your password."
+  zh-Hans: "请输入密码。"
+  zh-Hant: "請輸入密碼。"
+
+unlock.title:
+  en: "Locked"
+  zh-Hans: "已锁定"
+  zh-Hant: "已鎖定"
+
+unlock.text:
+  en: "Unlock to see your codes."
+  zh-Hans: "解锁后查看验证码。"
+  zh-Hant: "解鎖後查看驗證碼。"
+
+unlock.busy:
+  en: "Unlocking"
+  zh-Hans: "正在解锁"
+  zh-Hant: "正在解鎖"
+
+unlock.action:
+  en: "Unlock"
+  zh-Hans: "解锁"
+  zh-Hant: "解鎖"
+
+unlock.biometrics:
+  en: "Use fingerprint or face"
+  zh-Hans: "使用指纹或面容"
+  zh-Hant: "使用指紋或臉部"
+
+unlock.forgot:
+  en: "Forgot password"
+  zh-Hans: "忘记密码"
+  zh-Hant: "忘記密碼"
+
+unlock.prompt:
+  en: "Unlock your accounts"
+  zh-Hans: "解锁码匣"
+  zh-Hant: "解鎖碼匣"
+
+unlock.prompt_enable:
+  en: "Confirm to turn on fingerprint or face unlock"
+  zh-Hans: "验证以启用指纹或面容解锁"
+  zh-Hant: "驗證以啟用指紋或臉部解鎖"
+
+type.need_service:
+  en: "Enter a service name so you can recognize it later."
+  zh-Hans: "请输入服务名称，方便以后辨认。"
+  zh-Hant: "請輸入服務名稱，方便日後辨認。"
+
+type.need_secret:
+  en: "Enter the key the site gave you."
+  zh-Hans: "请输入网站提供的密钥。"
+  zh-Hant: "請輸入網站提供的密鑰。"
+
+type.title:
+  en: "Add manually"
+  zh-Hans: "手动添加"
+  zh-Hant: "手動新增"
+
+type.service_example:
+  en: "Such as Company VPN"
+  zh-Hans: "例如 公司 VPN"
+  zh-Hant: "例如 公司 VPN"
+
+type.name:
+  en: "Account name (optional)"
+  zh-Hans: "账户名（选填）"
+  zh-Hant: "帳戶名稱（選填）"
+
+type.name_example:
+  en: "Such as name@example.com"
+  zh-Hans: "例如 name@example.com"
+  zh-Hant: "例如 name@example.com"
+
+type.secret:
+  en: "Key"
+  zh-Hans: "密钥"
+  zh-Hant: "密鑰"
+
+type.secret_help:
+  en: "Next to the site's QR code, choose “can't scan” to see it. Spaces and capitals don't matter."
+  zh-Hans: "在网站的二维码旁选择“无法扫描”即可看到，空格和大小写都不影响。"
+  zh-Hant: "在網站的 QR 碼旁選擇「無法掃描」即可看到，空格和大小寫都不影響。"
+
+type.add:
+  en: "Add account"
+  zh-Hans: "添加账户"
+  zh-Hant: "新增帳戶"
+
+edit.need_name:
+  en: "Enter a service name or an account name."
+  zh-Hans: "服务名称和账户名至少填写一个。"
+  zh-Hant: "服務名稱和帳戶名稱至少填寫一個。"
+
+edit.saved:
+  en: "Saved"
+  zh-Hans: "已保存"
+  zh-Hant: "已儲存"
+
+edit.delete_title:
+  en: "Delete “%{name}”?"
+  zh-Hans: "删除“%{name}”？"
+  zh-Hant: "刪除「%{name}」？"
+
+edit.delete_text:
+  en: "This can't be undone, and it doesn't turn off two-factor authentication on the site. First make sure you can sign in another way."
+  zh-Hans: "删除后无法恢复，也不会关闭网站上的双重验证。请先确认能用其他方式登录。"
+  zh-Hant: "刪除後無法復原，也不會關閉網站上的雙重驗證。請先確認能用其他方式登入。"
+
+edit.delete_confirm:
+  en: "Delete"
+  zh-Hans: "删除"
+  zh-Hant: "刪除"
+
+edit.deleted:
+  en: "Account deleted"
+  zh-Hans: "账户已删除"
+  zh-Hant: "帳戶已刪除"
+
+edit.name:
+  en: "Account name"
+  zh-Hans: "账户名"
+  zh-Hant: "帳戶名稱"
+
+edit.save:
+  en: "Save"
+  zh-Hans: "保存"
+  zh-Hant: "儲存"
+
+edit.delete:
+  en: "Delete account"
+  zh-Hans: "删除账户"
+  zh-Hant: "刪除帳戶"
+
+accounts.unnamed:
+  en: "Unnamed account"
+  zh-Hans: "未命名账户"
+  zh-Hant: "未命名帳戶"
+
+accounts.empty:
+  en: "No accounts yet"
+  zh-Hans: "还没有账户"
+  zh-Hant: "還沒有帳戶"
+
+accounts.empty_text:
+  en: "Find the QR code on a site's or company system's two-factor authentication page. Scan it here to get your codes."
+  zh-Hans: "在网站或公司系统的“双重验证”页面找到二维码，用这里扫描后就能查看验证码。"
+  zh-Hant: "在網站或公司系統的「雙重驗證」頁面找到 QR 碼，用這裡掃描後就能查看驗證碼。"
+
+accounts.show_code:
+  en: "%{account}, show code"
+  zh-Hans: "%{account}，查看验证码"
+  zh-Hant: "%{account}，查看驗證碼"
+
+accounts.scan:
+  en: "Scan to add an account"
+  zh-Hans: "扫码添加账户"
+  zh-Hant: "掃描新增帳戶"
+
+settings.title:
+  en: "Settings"
+  zh-Hans: "设置"
+  zh-Hant: "設定"
+
+settings.at_once:
+  en: "Immediately"
+  zh-Hans: "立即"
+  zh-Hant: "立即"
+
+settings.after_1:
+  en: "After 1 minute"
+  zh-Hans: "1 分钟后"
+  zh-Hant: "1 分鐘後"
+
+settings.after_5:
+  en: "After 5 minutes"
+  zh-Hans: "5 分钟后"
+  zh-Hant: "5 分鐘後"
+
+settings.bio_ready:
+  en: "This turns off when the fingerprints or face on your phone change. Unlock with your password to turn it on again."
+  zh-Hans: "手机上的指纹或面容有变动时会自动关闭，需要用密码解锁后重新开启。"
+  zh-Hant: "手機上的指紋或臉部有變動時會自動關閉，需要用密碼解鎖後重新開啟。"
+
+settings.bio_enroll:
+  en: "First add a fingerprint or face in your phone's settings."
+  zh-Hans: "请先在手机的系统设置中录入指纹或面容。"
+  zh-Hant: "請先在手機的系統設定中加入指紋或臉部。"
+
+settings.bio_unsupported:
+  en: "This device can't unlock with a fingerprint or face."
+  zh-Hans: "这台设备不支持指纹或面容解锁。"
+  zh-Hant: "這部裝置不支援指紋或臉部解鎖。"
+
+settings.bio_failed:
+  en: "Not recognized, so it stays off"
+  zh-Hans: "验证未通过，没有开启"
+  zh-Hant: "驗證未通過，沒有開啟"
+
+settings.unlocking:
+  en: "Unlocking"
+  zh-Hans: "解锁"
+  zh-Hant: "解鎖"
+
+settings.biometrics:
+  en: "Unlock with fingerprint or face"
+  zh-Hans: "指纹或面容解锁"
+  zh-Hant: "指紋或臉部解鎖"
+
+settings.auto_lock:
+  en: "Lock after leaving the app"
+  zh-Hans: "离开应用后锁定"
+  zh-Hant: "離開應用程式後鎖定"
+
+settings.data:
+  en: "Data"
+  zh-Hans: "数据"
+  zh-Hant: "資料"
+
+settings.data_text:
+  en: "Accounts are encrypted and kept on this phone. The app never uploads them. With “Move with system backup” on, you can restore them to a new phone; with it off, set up two-factor authentication again on each site when you change phones."
+  zh-Hans: "账户加密保存在这台手机上，应用不会上传。开启“随系统备份迁移”后，可以把账户恢复到新手机；不开启时，更换手机后需要在各网站上重新绑定。"
+  zh-Hant: "帳戶加密儲存在這部手機上，應用程式不會上傳。開啟「隨系統備份移轉」後，可以把帳戶還原到新手機；不開啟時，更換手機後需要在各網站上重新綁定。"
+
+settings.lock_now:
+  en: "Lock now"
+  zh-Hans: "立即锁定"
+  zh-Hant: "立即鎖定"
+
+settings.about:
+  en: "About"
+  zh-Hans: "关于"
+  zh-Hant: "關於"
+
+settings.language:
+  en: "Language"
+  zh-Hans: "语言"
+  zh-Hant: "語言"
+
+damaged.title:
+  en: "Can't read the data"
+  zh-Hans: "数据无法读取"
+  zh-Hant: "資料無法讀取"
+
+damaged.text:
+  en: "The account data on this phone is damaged or was saved by a newer version of the app. If updating the app doesn't help, you can only erase it and add your accounts again."
+  zh-Hans: "本机保存的账户数据已损坏，或由更高版本的应用保存。更新应用后仍无法打开时，只能清除并重新添加账户。"
+  zh-Hant: "本機儲存的帳戶資料已損壞，或由較高版本的應用程式儲存。更新應用程式後仍無法開啟時，只能清除並重新新增帳戶。"
+
+setup.biometrics_on:
+  en: "Fingerprint or face unlock is on"
+  zh-Hans: "已开启指纹或面容解锁"
+  zh-Hant: "已開啟指紋或臉部解鎖"
+
+setup.title:
+  en: "Set a password"
+  zh-Hans: "设置解锁密码"
+  zh-Hant: "設定解鎖密碼"
+
+setup.text:
+  en: "Your accounts are encrypted and kept on this phone. The app never uploads them. A forgotten password can't be recovered: you would have to erase the data and add your accounts again."
+  zh-Hans: "账户加密保存在这台手机上，应用不会上传。忘记密码将无法找回，只能清除后重新添加。"
+  zh-Hant: "帳戶加密儲存在這部手機上，應用程式不會上傳。忘記密碼將無法找回，只能清除後重新新增。"
+
+setup.again:
+  en: "Password again"
+  zh-Hans: "再次输入密码"
+  zh-Hant: "再次輸入密碼"
+
+setup.busy:
+  en: "Setting up"
+  zh-Hans: "正在设置"
+  zh-Hant: "正在設定"
+
+setup.start:
+  en: "Get started"
+  zh-Hans: "开始使用"
+  zh-Hant: "開始使用"
+
+scan.failed:
+  en: "Can't add this"
+  zh-Hans: "无法添加"
+  zh-Hant: "無法新增"
+
+scan.again:
+  en: "Keep scanning"
+  zh-Hans: "继续扫描"
+  zh-Hant: "繼續掃描"
+
+scan.no_picture:
+  en: "The camera shows no picture. Another app may be using it. Go back and try again, or enter the key manually."
+  zh-Hans: "相机没有画面，可能正被其他应用使用。请返回重试，或手动输入密钥。"
+  zh-Hant: "相機沒有畫面，可能正被其他應用程式使用。請返回重試，或手動輸入密鑰。"
+
+scan.denied:
+  en: "The app isn't allowed to use the camera. Allow it in system settings, or enter the key manually."
+  zh-Hans: "没有相机权限。请在系统设置中允许本应用使用相机，或手动输入密钥。"
+  zh-Hant: "沒有相機權限。請在系統設定中允許本應用程式使用相機，或手動輸入密鑰。"
+
+scan.no_camera:
+  en: "This device has no camera to use. Enter the key manually."
+  zh-Hans: "这台设备没有可用的相机，请手动输入密钥。"
+  zh-Hant: "這部裝置沒有可用的相機，請手動輸入密鑰。"
+
+scan.title:
+  en: "Scan QR code"
+  zh-Hans: "扫描二维码"
+  zh-Hant: "掃描 QR 碼"
+
+scan.camera:
+  en: "Camera. Point it at a QR code"
+  zh-Hans: "相机画面，对准二维码自动识别"
+  zh-Hant: "相機畫面，對準 QR 碼自動辨識"
+
+scan.open_settings:
+  en: "Open system settings"
+  zh-Hans: "打开系统设置"
+  zh-Hant: "開啟系統設定"
+
+scan.settings_failed:
+  en: "Couldn't open system settings. Go there yourself"
+  zh-Hans: "无法打开系统设置，请手动前往"
+  zh-Hant: "無法開啟系統設定，請手動前往"
+
+scan.hint:
+  en: "Point the camera at the site's QR code. It scans by itself."
+  zh-Hans: "将网站显示的二维码放入画面，会自动识别。"
+  zh-Hant: "將網站顯示的 QR 碼放入畫面，會自動辨識。"
+
+code.copy_failed:
+  en: "Couldn't copy. Type the code instead"
+  zh-Hans: "无法复制，请手动输入"
+  zh-Hant: "無法複製，請手動輸入"
+
+code.copied:
+  en: "Code copied"
+  zh-Hans: "验证码已复制"
+  zh-Hant: "驗證碼已複製"
+
+code.title:
+  en: "Code"
+  zh-Hans: "验证码"
+  zh-Hant: "驗證碼"
+
+code.label:
+  en: "Code %{code}"
+  zh-Hans: "验证码 %{code}"
+  zh-Hant: "驗證碼 %{code}"
+
+code.copy:
+  en: "Copy code"
+  zh-Hans: "复制验证码"
+  zh-Hant: "複製驗證碼"
+
+settings.follow_system:
+  en: "System default"
+  zh-Hans: "跟随系统"
+  zh-Hant: "跟隨系統"
+
+settings.language_text:
+  en: "The system's permission prompts and the app's name on the home screen follow the phone's language."
+  zh-Hans: "系统的权限提示和桌面上的应用名称跟随手机的语言。"
+  zh-Hant: "系統的權限提示和主畫面上的應用程式名稱跟隨手機的語言。"
+
+settings.appearance:
+  en: "Appearance"
+  zh-Hans: "外观"
+  zh-Hant: "外觀"
+
+settings.theme:
+  en: "Theme"
+  zh-Hans: "主题"
+  zh-Hant: "主題"
+
+settings.theme_light:
+  en: "Clean White"
+  zh-Hans: "简洁白"
+  zh-Hant: "簡潔白"
+
+settings.theme_dark:
+  en: "Classic Black"
+  zh-Hans: "经典黑"
+  zh-Hant: "經典黑"
+
+settings.move:
+  en: "Move with system backup"
+  zh-Hans: "随系统备份迁移"
+  zh-Hant: "隨系統備份移轉"
+
+move.text:
+  en: "Your encrypted accounts will be included in the phone's system backup, such as iCloud. After you restore the backup to a new phone, unlock the app there with your password."
+  zh-Hans: "开启后，加密的账户会包含在手机的系统备份里，例如 iCloud 备份。把备份恢复到新手机后，用密码解锁即可。"
+  zh-Hant: "開啟後，加密的帳戶會包含在手機的系統備份裡，例如 iCloud 備份。把備份還原到新手機後，用密碼解鎖即可。"
+
+move.warning:
+  en: "In the backup, only your password protects the accounts, so use one that's hard to guess. Not every phone backs up app data. Before you erase the old phone, check that the accounts open on the new one."
+  zh-Hans: "备份里的账户只靠密码保护，请使用不容易猜到的密码。并非所有手机都会备份应用数据，清空旧手机前，请先确认新手机上能打开这些账户。"
+  zh-Hant: "備份裡的帳戶只靠密碼保護，請使用不容易猜到的密碼。並非所有手機都會備份應用程式資料，清空舊手機前，請先確認新手機上能開啟這些帳戶。"
+
+move.password_help:
+  en: "The password needs at least 10 characters, with upper- and lowercase letters, a number, and a special character. If yours is simpler, change it first."
+  zh-Hans: "密码需要至少 10 个字符，包含大小写字母、数字和特殊字符。不符合时请先修改密码。"
+  zh-Hant: "密碼需要至少 10 個字元，包含大小寫字母、數字和特殊字元。不符合時請先修改密碼。"
+
+move.turn_on:
+  en: "Turn on"
+  zh-Hans: "开启"
+  zh-Hant: "開啟"
+
+move.busy:
+  en: "Turning on"
+  zh-Hans: "正在开启"
+  zh-Hant: "正在開啟"
+
+move.on:
+  en: "Accounts will move with system backups"
+  zh-Hans: "已开启随系统备份迁移"
+  zh-Hant: "已開啟隨系統備份移轉"
+
+move.off:
+  en: "New backups won't open on other phones"
+  zh-Hans: "已关闭，新的备份无法在其他手机上打开"
+  zh-Hant: "已關閉，新的備份無法在其他手機上開啟"

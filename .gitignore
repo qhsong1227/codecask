@@ -1,0 +1,8 @@
+.nsh/
+target/
+website/dist/
+*.keystore
+*.jks
+*.p12
+*.mobileprovision
+.DS_Store
