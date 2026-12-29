@@ -4,7 +4,7 @@
 
 Codecask is an authenticator app: one-time sign-in codes for Android and iOS, from one codebase. Everything stays on the phone: no account, no server. The interface is written with [nsh](https://github.com/longbridge/nsh/), used as a plain dependency.
 
-- Add accounts by scanning an `otpauth://totp` QR code or typing the key; codes have 6 to 8 digits. The list shows accounts only, and a code appears once you open its account.
+- Add accounts by scanning an `otpauth://totp` QR code, with codes of 6 to 8 digits, or by typing the key, for the usual 6 digits every 30 seconds. The list shows accounts only, and a code appears once you open its account.
 - Unlock with a password, fingerprint or face. The app isn't granted nsh's network capability and its code makes no requests; nsh's Android packages still declare the `INTERNET` permission, which an app cannot remove.
 - English, Simplified and Traditional Chinese; light and black themes. Both follow the system until you choose.
 - Not supported: approve-a-sign-in prompts, counter-based codes (HOTP) and other apps' bulk export codes. Scanning one says why.
