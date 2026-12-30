@@ -1,5 +1,6 @@
 import type { App } from "nsh/test";
 import { beforeEach, describe, expect, open, test } from "nsh/test";
+import config from "./nsh.json";
 
 const PASSWORD = "Correct-Horse-1";
 const SECRET = "JBSWY3DPEHPK3PXP";
@@ -29,6 +30,7 @@ async function lockNow(app: App) {
 describe("the first start", () => {
   test("refuses a short password and one typed differently", async () => {
     const app = await open("./App.tsx", { locale: "zh-CN" });
+    expect(app.shows(`v${config.version}`)).toBe(true);
     await app.type("label:密码", "Abcdefgh-");
     await press(app, "开始使用");
     expect(app.shows("密码需要至少 10 个字符，包含大小写字母、数字和特殊字符。")).toBe(true);
@@ -181,6 +183,32 @@ describe("an open vault", () => {
     await press(app, "设置");
     await press(app, "开源许可");
     expect(app.shows("Apache License 2.0")).toBe(true);
+  });
+
+  test("shows its version where it unlocks and in Settings", async () => {
+    expect(app.shows(`v${config.version}`)).toBe(false);
+    await lockNow(app);
+    expect(app.shows(`v${config.version}`)).toBe(true);
+    await app.type("label:密码", PASSWORD);
+    await press(app, "解锁");
+    await press(app, "设置");
+    await app.waitFor(`role:button[版本, ${config.version}]`);
+  });
+
+  test("opens the page of releases in the browser, in the app's language", async () => {
+    await press(app, "设置");
+    await press(app, `版本, ${config.version}`);
+    const [url] = app.openedUrls();
+    expect(url.startsWith(`https://qhsong1227.github.io/codecask/zh-CN/releases/#v=${config.version}&os=`)).toBe(true);
+    expect(app.requests()).toEqual([]);
+    expect(app.dialogs()).toEqual([]);
+  });
+
+  test("says where the releases are when no browser opens", async () => {
+    await app.failOpenUrls("*");
+    await press(app, "设置");
+    await press(app, `版本, ${config.version}`);
+    expect(app.dialogs().map((dialog) => dialog.title)).toEqual(["无法打开浏览器"]);
   });
 
   test("changes the language at once", async () => {

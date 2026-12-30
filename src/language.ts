@@ -23,7 +23,7 @@ function ofSystem(tags: readonly string[]): Language {
   return "en";
 }
 
-const language = computed<Language>(() => {
+export const language = computed<Language>(() => {
   const chosen = chosenLanguage();
   return chosen === "system" ? ofSystem(localeSettings().languages) : chosen;
 });

@@ -1,6 +1,7 @@
 import { chosenLanguage, nameOfLanguage, t } from "../language";
 import { explain } from "../messages";
 import { nav } from "../nav";
+import { openReleases, version } from "../release";
 import { autoLockSeconds, biometry, keepHere, lock, portable, setAutoLock, setBiometrics } from "../store";
 import { chosenTheme, nameOfTheme } from "../theme";
 import { Form, Page } from "../ui/Page";
@@ -67,7 +68,8 @@ export function Settings() {
           <ActionRow label={t("settings.lock_now")} onPress={lock} />
           <ActionRow label={t("common.erase_all")} danger onPress={confirmErase} />
         </Section>
-        <Section title={t("settings.about")}>
+        <Section title={t("settings.about")} footer={t("settings.releases_text")}>
+          <ActionRow label={t("settings.releases")} value={version} link onPress={() => void openReleases()} />
           <ActionRow label={t("common.licenses")} onPress={() => nav.push({ name: "licenses" })} />
         </Section>
       </Form>

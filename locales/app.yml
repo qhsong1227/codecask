@@ -674,3 +674,28 @@ move.off:
   en: "New backups won't open on other phones"
   zh-Hans: "已关闭，新的备份无法在其他手机上打开"
   zh-Hant: "已關閉，新的備份無法在其他手機上開啟"
+
+common.ok:
+  en: "OK"
+  zh-Hans: "好"
+  zh-Hant: "好"
+
+settings.releases:
+  en: "Version"
+  zh-Hans: "版本"
+  zh-Hant: "版本"
+
+settings.releases_text:
+  en: "Codecask stays offline. New versions open in your browser."
+  zh-Hans: "码匣不联网，新版本在浏览器中查看。"
+  zh-Hant: "碼匣不會連線，新版本在瀏覽器中查看。"
+
+settings.no_browser:
+  en: "Can't open a browser"
+  zh-Hans: "无法打开浏览器"
+  zh-Hant: "無法開啟瀏覽器"
+
+settings.no_browser_text:
+  en: "Open this address in a browser: %{url}"
+  zh-Hans: "请在浏览器中打开：%{url}"
+  zh-Hant: "請在瀏覽器中開啟：%{url}"

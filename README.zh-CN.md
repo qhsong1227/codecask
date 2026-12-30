@@ -5,7 +5,7 @@
 码匣是安卓和 iOS 上的身份验证器，用来生成和查看动态验证码。两端共用一套代码，数据只留在手机里，没有服务器。界面用 [nsh](https://github.com/longbridge/nsh/) 写成；nsh 只是依赖，没有改动。
 
 - 扫描二维码（`otpauth://totp`）添加账户，支持 6 至 8 位动态验证码；也可手动输入密钥，按最常见的 6 位、30 秒生成。首页只列账户，点开后才显示验证码。
-- 用密码、指纹或面容解锁。全部在本机完成。应用没有获得 nsh 的联网授权，代码中也没有网络请求；nsh 打的安卓包仍会固定声明 `INTERNET` 权限，无法在应用里去掉。
+- 用密码、指纹或面容解锁。全部在本机完成。应用没有获得 nsh 的联网授权，代码中也没有网络请求；nsh 打的安卓包仍会固定声明 `INTERNET` 权限，无法在应用里去掉。新版本在浏览器里查看，版本号不会发给服务器。
 - 不支持：服务商自家应用专用的推送登录码、按次数生成的验证码（HOTP）、其他应用的批量导出码。扫到时会说明原因。
 
 ## 安全设计
@@ -57,7 +57,7 @@ keytool -genkeypair -v -keystore release.jks -alias upload -keyalg RSA -keysize 
 NSH_KEYSTORE_PASSWORD=… nsh package --target android --keystore release.jks --key-alias upload
 ```
 
-把安装包改名为 `codecask-android.apk`，附在 GitHub Release 上，介绍页的下载按钮就会指向它。
+每次发布先提高 `nsh.json` 的 `version` 和 `build`。把安装包改名为 `codecask-android.apk`，附在 GitHub Release 上，介绍页的下载按钮就会指向它。
 
 依赖有变动后，运行 `python3 scripts/licenses.py` 更新应用内的开源许可。介绍页在 `website/`，推送到 `main` 后自动部署到 GitHub Pages。
 

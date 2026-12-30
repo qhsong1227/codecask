@@ -1,0 +1,14 @@
+[
+  {
+    "version": "1.0.1",
+    "date": "2026-12-30",
+    "en": ["See the version on the unlock screen and in Settings.", "Open this page from Settings. The app stays offline."],
+    "zh": ["解锁页和设置里显示版本号。", "可从设置打开本页，应用仍不联网。"]
+  },
+  {
+    "version": "1.0.0",
+    "date": "2026-12-29",
+    "en": ["Add accounts by scanning a QR code or typing the key.", "Unlock with a password, fingerprint or face.", "Accounts are encrypted and kept on your phone."],
+    "zh": ["扫描二维码或手动输入密钥添加账户。", "用密码、指纹或面容解锁。", "账户加密后只存在你的手机里。"]
+  }
+]

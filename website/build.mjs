@@ -1,5 +1,5 @@
 // Writes the site to dist/: English at the root, Chinese in zh-CN/. No packages needed: `node build.mjs`.
-import { cpSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 
 process.chdir(import.meta.dirname);
 
@@ -8,6 +8,8 @@ const site = {
   repo: "https://github.com/qhsong1227/codecask",
   apk: "https://github.com/qhsong1227/codecask/releases/latest/download/codecask-android.apk",
 };
+
+const releases = JSON.parse(readFileSync("releases.json", "utf8"));
 
 const copy = {
   en: {
@@ -43,6 +45,12 @@ const copy = {
       ["Why does the Android app list the internet permission?", "The framework it is built with always adds it. The app's own code makes no network requests."],
     ],
     built: "Built with", license: "Open source",
+    releases: {
+      title: "Releases", latest: "Latest version", old: "A new version is out", current: "You're up to date", yours: "You have",
+      keep: "Install it over the old one. Don't delete the app first, and your accounts stay.",
+      isNew: "New", mine: "Yours",
+      watch: `To hear about new versions, open <a href="${site.repo}">GitHub</a> and choose Watch > Custom > Releases.`,
+    },
   },
   zh: {
     lang: "zh-CN", shots: "zhs", root: "../", other: ["../", "English"],
@@ -77,24 +85,35 @@ const copy = {
       ["安卓版为什么会列出联网权限？", "所用的开发框架会固定加上它，应用自己的代码里没有网络请求。"],
     ],
     built: "界面框架", license: "开源软件",
+    releases: {
+      title: "版本更新", latest: "最新版本", old: "有新版本", current: "已是最新版本", yours: "你用的是",
+      keep: "直接覆盖安装，不要先卸载，账户会保留。",
+      isNew: "新", mine: "你的版本",
+      watch: `想及时知道新版本，可以打开 <a href="${site.repo}">GitHub</a>，选择 Watch > Custom > Releases。`,
+    },
   },
 };
 
 const phone = (c, theme, page, extra = "") =>
   `<img class="phone ${extra}" src="${c.root}${c.shots}-${theme}-${page}.png" width="390" height="844" alt="${c.alt[page]}">`;
 
-const page = (c, key) => `<!doctype html>
+const head = (c, key, title, root) => `<!doctype html>
 <html lang="${c.lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${site.name[key]} · ${c.title}</title>
+<title>${site.name[key]} · ${title}</title>
 <meta name="description" content="${c.intro}">
 <meta property="og:title" content="${site.name[key]}">
 <meta property="og:description" content="${c.intro}">
-<link rel="icon" type="image/svg+xml" href="${c.root}icon.svg">
-<link rel="stylesheet" href="${c.root}style.css">
-</head>
+<link rel="icon" type="image/svg+xml" href="${root}icon.svg">
+<link rel="stylesheet" href="${root}style.css">
+</head>`;
+
+const footer = (c, key, more = "") =>
+  `<footer><div class="wrap"><span>${site.name[key]} · <a href="${site.repo}">${c.license}</a>${more}</span><span>${c.built} <a href="https://github.com/longbridge/nsh">Native Shell</a></span></div></footer>`;
+
+const page = (c, key) => `${head(c, key, c.title, c.root)}
 <body>
 <div class="top">
   <header class="wrap">
@@ -129,13 +148,51 @@ const page = (c, key) => `<!doctype html>
   <dl class="faq">${c.faq.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>
 </section>
 </main>
-<footer><div class="wrap"><span>${site.name[key]} · <a href="${site.repo}">${c.license}</a></span><span>${c.built} <a href="https://github.com/longbridge/nsh">Native Shell</a></span></div></footer>
+${footer(c, key, ` · <a href="releases/">${c.releases.title}</a>`)}
 </body>
 </html>
 `;
 
+const releasesPage = (c, key) => {
+  const r = c.releases;
+  const root = `../${c.root}`;
+  return `${head(c, key, r.title, root)}
+<body>
+<div class="top">
+  <header class="wrap">
+    <a class="brand" href="../"><img src="${root}icon.svg" width="36" height="36" alt="">${site.name[key]}</a>
+    <nav><a id="other" href="../${c.other[0]}releases/" lang="${key === "en" ? "zh-CN" : "en"}">${c.other[1]}</a><a href="${site.repo}">GitHub</a></nav>
+  </header>
+  <section class="wrap status">
+    <h1><span data-state="latest">${r.latest} ${releases[0].version}</span><span data-state="old" hidden>${r.old} ${releases[0].version}</span><span data-state="current" hidden>${r.current}</span></h1>
+    <p data-state="old current" hidden>${r.yours} <span class="yours"></span></p>
+    <div data-state="latest old">
+      <div class="actions"><a class="button" data-os="android" href="${site.apk}">${c.android}</a><a class="button quiet" data-os="ios" href="../#install">${c.iphone}</a></div>
+      <p class="need">${r.keep}</p>
+    </div>
+  </section>
+</div>
+<main>
+<section class="wrap">
+  <h2>${r.title}</h2>
+  <ol class="releases">${releases.map((release) => `<li data-version="${release.version}">
+    <div><h3>${release.version} <span class="tag new" hidden>${r.isNew}</span><span class="tag mine" hidden>${r.mine}</span></h3><time datetime="${release.date}">${release.date}</time></div>
+    <ul>${release[key].map((note) => `<li>${note}</li>`).join("")}</ul></li>`).join("")}</ol>
+  <p class="watch">${r.watch}</p>
+</section>
+</main>
+${footer(c, key)}
+<script src="${root}releases.js"></script>
+</body>
+</html>
+`;
+};
+
 rmSync("dist", { recursive: true, force: true });
-mkdirSync("dist/zh-CN", { recursive: true });
+mkdirSync("dist/releases", { recursive: true });
+mkdirSync("dist/zh-CN/releases", { recursive: true });
 cpSync("public", "dist", { recursive: true });
 writeFileSync("dist/index.html", page(copy.en, "en"));
 writeFileSync("dist/zh-CN/index.html", page(copy.zh, "zh"));
+writeFileSync("dist/releases/index.html", releasesPage(copy.en, "en"));
+writeFileSync("dist/zh-CN/releases/index.html", releasesPage(copy.zh, "zh"));

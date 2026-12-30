@@ -53,6 +53,19 @@ dd { color: var(--soft); margin-top: 4px; }
 .faq { margin-top: 26px; }
 .faq div { display: grid; grid-template-columns: 1fr 2fr; gap: 8px 40px; padding-block: 22px; border-top: 1px solid var(--line); }
 .faq dd { margin: 0; }
+.status { padding-block: 40px 64px; }
+.status > p { margin-top: 14px; font-size: 19px; color: #e3f3ef; }
+.status .need { margin-top: 16px; font-size: 15px; color: #cbe5df; }
+.releases { list-style: none; padding: 0; margin-top: 26px; }
+.releases > li { display: grid; grid-template-columns: 1fr 2fr; gap: 8px 40px; padding-block: 22px; border-top: 1px solid var(--line); }
+.releases time, .releases ul, .watch { color: var(--soft); }
+.releases time { font-size: 15px; }
+.releases ul { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
+.tag { margin-left: 6px; padding: 2px 9px; border-radius: 999px; font-size: 13px; background: var(--band); color: var(--ink); }
+.tag.new { background: var(--gold); color: #1d1600; }
+.watch { margin-top: 26px; }
+[hidden] { display: none !important; }
+
 footer { background: var(--deep); color: #dff1ed; font-size: 15px; }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding-block: 26px; }
 
@@ -63,6 +76,6 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   .pair { height: 460px; width: min(420px, 100%); margin-inline: auto; }
   main > section { padding-block: 60px; }
   .layers li, .layers li:nth-child(n) { margin-inline: 0; }
-  .faq div { grid-template-columns: 1fr; }
+  .faq div, .releases > li { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

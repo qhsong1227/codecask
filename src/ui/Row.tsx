@@ -21,7 +21,7 @@ export function Section(props: { title?: string; footer?: string; children: JSX.
 }
 
 /** A row that opens or does something. */
-export function ActionRow(props: { label: string; onPress: () => void; danger?: boolean; value?: string }) {
+export function ActionRow(props: { label: string; onPress: () => void; danger?: boolean; link?: boolean; value?: string }) {
   return (
     <BaseButton
       onPress={() => props.onPress()}
@@ -32,7 +32,7 @@ export function ActionRow(props: { label: string; onPress: () => void; danger?: 
       <If when={props.value}>
         <Text class="text-base text-muted-foreground">{props.value}</Text>
       </If>
-      {props.danger ? null : <Icon name="chevron-right" size={18} tint="muted-foreground" />}
+      {props.danger ? null : <Icon name={props.link ? "link" : "chevron-right"} size={18} tint="muted-foreground" />}
     </BaseButton>
   );
 }
